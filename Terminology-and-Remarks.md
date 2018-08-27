@@ -49,7 +49,7 @@ var chain = Chain.Build(c => {
 });
 ```
 <br>**Pulse**<br>
-Pulse is a single iteration through the script that is set next for execution.
+Pulse is a single iteration through the script that is set next for execution.<br>
 A method in Chain (`Chain.Pulse()`) that executes the current script.<br>
 * Any exception thrown during Pulsing will be thrown without handling, state will change to `ChainState.Faulty` and `Completed `and `Failed `will stay false.
 * If the chain is Completed, calling Pulse will do nothing.
