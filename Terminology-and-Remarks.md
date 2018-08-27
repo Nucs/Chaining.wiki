@@ -1,4 +1,6 @@
-Chaining library allows you to create a workflow with a state machine in a functional programming style.
+# What is a Chaining library?
+Chaining library allows you to create a workflow with a state machine in a functional programming style.<br>
+We encourage you to go through the terminology as it contains an code example along each term.
 # Basics
 **Chain**<br>
 A `Chain` is a group of methods (scripts) that return a method (script) as the next in chain.<br>
@@ -11,23 +13,22 @@ The most basic example of 3 stages chain:<br>
 var chain = Chain.Build(
     c => { //first method and stage
         return _ => { //second method and stage
-            return c.Complete(); //third method returned.
+            return c.Complete(); //third method returning an in-script-method.
         };
     });
 ```
 <br>**E**<br>
-Is the most basic delegate definition for a method/script used in a `Chain`.
+Is the most basic delegate definition for a method/script used in a `Chain`.<br>
+An `E` is returning the next script to be set for execution.<br>
+If `Chain.Empty` or `null `are returned then the current script will be set to be re-executed on the next pulse.
 ``` C#
 public delegate E E(Chain c);
 ```
 <br>**Script**<br>
 Is a method of delegate `E` that can be used in a `Chain`.
 
-<br>**In Script Method**<br>
-Are methods inside the Chain class that are meant to be used inside a script and affect the state machine in a way.
-e.g.<br>
-`c.Fail()`, `c.Complete()`, `c.Backwards()`, `c.Restart()`, `c.Continue()`, `c.NameScript()`
-
+<br>**Stage**<br>
+A stage is similar to a [Callstack Frame](https://en.wikipedia.org/wiki/Call_stack#STACK-FRAME) in the callstack.
 <br>**Callstack**<br>
 A `Chain` has an internal callstack made of scripts that the user can use in various ways like:
 * Using `Chain.Backwards(int n)` to go walk upwards in the callstack to the n times for example:
@@ -46,10 +47,8 @@ var chain = Chain.Build(c => {
     };
 });
 ```
-
-<br>**Named Script**<br>
-<br>**Stage**<br>
 <br>**Pulse**<br>
+Pulse is a single iteration through the script that is set next for execution.
 A method in Chain (`Chain.Pulse()`) that executes the current script.<br>
 * Any exception thrown during Pulsing will be thrown without handling, state will change to `ChainState.Faulty` and `Completed `and `Failed `will stay false.
 * If the chain is Completed, calling Pulse will do nothing.
@@ -64,16 +63,26 @@ A method in Chain (`Chain.Pulse()`) that executes the current script.<br>
     chain.Completed.Should().BeTrue();
 ```
 
+<br>**In Script Method**<br>
+Are methods inside the Chain class that are meant to be used inside a script and affect the state machine in a way.
+e.g.<br>
+* `c.Fail()` - sets C.Failed and c.Completed to true.
+* `c.Complete()` - sets c.Completed to true.
+* `c.Restart()` - calls c.Reset() and sets next script to be the initial script.
+* `c.Backwards(int)` - goes backwards the callstack n times.
+* `c.Continue(E)` - continues immediately to the passed script.
+* `c.NameScript(string)` - names a script so it can be refered to using `c.BackwardsTo(string)` or `c.To(string)`.
 
-# Advanced Features
+# Advanced Concepts
 <br>**Script Naming**<br>
-* It is possible to continue into a script instantly without waiting for an other pulse.
-chain.Pulse(); 
-chain.Pulse();
-chain.Completed.Should().BeTrue();
-
+Script naming are used for dynamic script injection from outside of the workflow chain or for meaningful script changing.
+``` C#
+//todo add an example
+```
 <br>**Initialization Script**<br>
-* It is possible to continue into a script instantly without waiting for an other pulse.
-chain.Pulse(); 
-chain.Pulse();
-chain.Completed.Should().BeTrue();
+Is a script that prepares the ground for calling the "work" script.<br>
+One of the common uses is initialization of variables that are used in deeper scripts.
+After the preparation is done, the initializing script will continue immediately to the "work" script.
+``` C#
+//todo add an example
+```
