@@ -65,7 +65,7 @@ A method in `Chain` (`Chain.Pulse()`) that executes the current script.<br>
 ```
 
 <br>**In Script Method**<br>
-Are methods inside the `Chain` class that are meant to be used inside a script and affect the state machine in a way.
+Are methods inside the `Chain` class that are meant to be used inside a script and in a way affects the state machine or the chain.
 e.g.<br>
 * `c.Fail()` - sets c.Failed and c.Completed to true.
 * `c.Complete()` - sets c.Completed to true.
