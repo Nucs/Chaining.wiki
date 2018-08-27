@@ -29,6 +29,7 @@ Is a method of delegate `E` that can be used in a `Chain`.
 
 <br>**Stage**<br>
 A stage is similar to a [Callstack Frame](https://en.wikipedia.org/wiki/Call_stack#STACK-FRAME) in the callstack.
+
 <br>**Callstack**<br>
 A `Chain` has an internal callstack made of scripts that the user can use in various ways like:
 * Using `Chain.Backwards(int n)` to go walk upwards in the callstack to the n times for example:
@@ -66,7 +67,7 @@ A method in Chain (`Chain.Pulse()`) that executes the current script.<br>
 <br>**In Script Method**<br>
 Are methods inside the Chain class that are meant to be used inside a script and affect the state machine in a way.
 e.g.<br>
-* `c.Fail()` - sets C.Failed and c.Completed to true.
+* `c.Fail()` - sets c.Failed and c.Completed to true.
 * `c.Complete()` - sets c.Completed to true.
 * `c.Restart()` - calls c.Reset() and sets next script to be the initial script.
 * `c.Backwards(int)` - goes backwards the callstack n times.
