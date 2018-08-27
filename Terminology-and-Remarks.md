@@ -80,9 +80,29 @@ Script naming are used for dynamic script injection from outside of the workflow
 //todo add an example
 ```
 <br>**Initialization Script**<br>
-Is a script that prepares the ground for calling the "work" script.<br>
-One of the common uses is initialization of variables that are used in deeper scripts.
-After the preparation is done, the initializing script will continue immediately to the "work" script.
+Is a script that prepares the ground for the "work" script.<br>
+One of the common uses is an initialization of variables that are used in deeper scripts.
+After the preparation is done, the initializing script will immediately continue to the "work" script.
 ``` C#
-//todo add an example
+var chain = Chain.Build(c => {
+    //initialization script
+    var stopwatch = new Stopwatch();
+    var rand = new Random();
+    stopwatch.Start();
+    return c.Continue(_ => { //working script
+        var i = rand.Next(1, 100);
+        if (i == 5) {
+            return __ => {
+                stopwatch.Stop();
+                Console.WriteLine(stopwatch.Elapsed);
+                return c.Complete();
+            };
+        } else {
+            return __ => {
+                Thread.Sleep(1); //some work
+                return c.Backwards(1);
+            };
+        }
+    });
+});
 ```
