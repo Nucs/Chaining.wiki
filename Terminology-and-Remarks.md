@@ -81,7 +81,7 @@ Script naming are used for dynamic script injection from outside of the workflow
 ```
 <br>**Initialization Script**<br>
 Is a script that prepares the ground for the "work" script.<br>
-One of the common uses is an initialization of variables that are used in deeper scripts.
+One of the common uses is an initialization of variables that are used in deeper scripts.<br>
 After the preparation is done, the initializing script will immediately continue to the "work" script.
 ``` C#
 var chain = Chain.Build(c => {
@@ -105,4 +105,12 @@ var chain = Chain.Build(c => {
         }
     });
 });
+```
+
+<br>**Condition Script**<br>
+Is a script that repeats itself till a specific condition is met and only then it'll continue to a deeper script.
+``` C#
+//todo add an example
+if (!condition)
+    return null;
 ```
