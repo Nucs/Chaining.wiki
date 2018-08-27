@@ -1,7 +1,10 @@
-Welcome to the Chaining wiki!
+# Chaining
+Welcome,<br>
+Feel free to start with the following order:<br>
+* [Terminology and Remarks](https://github.com/Nucs/Chaining/wiki/Terminology-and-Remarks)
 
+***
 Todo:
-* Terminology
 * Basics
 * Advanced
 * Chain Types
