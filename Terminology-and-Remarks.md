@@ -34,18 +34,22 @@ A stage is similar to a [Callstack Frame](https://en.wikipedia.org/wiki/Call_sta
 A `Chain` has an internal callstack made of scripts that the user can use in various ways like:
 * Using `Chain.Backwards(int n)` to go walk upwards in the callstack to the n times for example:
 ``` C#
-var chain = Chain.Build(c => { 
+var chain = Chain.Build(c => {
     //c.StackSize == 1
-    //script 1
+    //script 1 - initialization
     int i = 1;
-    if (i == 2)
-        return c.Complete();
-    return _c => { 
+    return c.Continue(_ => {
         //c.StackSize == 2
-        //script 2
-        i++;
-        return c.Backwards(1); // goes back to script 1.
-    };
+        //script 2 - condition
+        if (i == 2)
+            return c.Complete();
+        return _c => {
+            //c.StackSize == 3
+            //script 3 - action
+            i++;
+            return c.Backwards(1); // goes back to script 1.
+        };
+    });
 });
 ```
 <br>**Pulse**<br>
