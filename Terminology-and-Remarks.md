@@ -75,6 +75,50 @@ e.g.<br>
 * `c.NameScript(string)` - names a script so it can be refered to using `c.BackwardsTo(string)` or `c.To(string)`.
 
 # Advanced Concepts
+<br>**Initialization Script**<br>
+Is a script that prepares the ground for the "work" script.<br>
+One of the common uses is an initialization of variables that are used in deeper scripts.<br>
+After the preparation is done, the initializing script will immediately continue to the "work" script.
+``` C#
+var chain = Chain.Build(c => {
+    //initialization script
+    var stopwatch = new Stopwatch();
+    var rand = new Random();
+    stopwatch.Start();
+    return c.Continue(_ => { //working script
+        var i = rand.Next(1, 100);
+        if (i == 5) {
+            return __ => {
+                stopwatch.Stop();
+                Console.WriteLine(stopwatch.Elapsed);
+                return c.Complete();
+            };
+        } else {
+            return __ => {
+                Thread.Sleep(1); //some work
+                return c.Backwards(1);
+            };
+        }
+    });
+});
+```
+
+<br>**Condition Script**<br>
+Is a script that repeats itself till a specific condition is met and only then it'll continue to a deeper script.
+``` C#
+var chain = Chain.Build(c => {
+    var rand = new Random();
+    return c.Continue(_ => { 
+        //condition script
+        if (rand.Next(0, 100) != 50)
+            return null; //or c.Repeat will cause this script to be rescheduled again on next pulse.
+        return __ => {
+            //work
+            return c.Complete();
+        };
+    });
+});
+```
 <br>**Script Naming**<br>
 Script naming are used for dynamic script injection from outside of the workflow chain or for meaningful script changing.
 ``` C#
@@ -144,49 +188,5 @@ var chain = Chain.Build(c => {
 chain.NameScript("Outside Script", c => {
     Console.WriteLine("Im 'injected' from the outside of the main workflow script.");
     return c.Complete();
-});
-```
-<br>**Initialization Script**<br>
-Is a script that prepares the ground for the "work" script.<br>
-One of the common uses is an initialization of variables that are used in deeper scripts.<br>
-After the preparation is done, the initializing script will immediately continue to the "work" script.
-``` C#
-var chain = Chain.Build(c => {
-    //initialization script
-    var stopwatch = new Stopwatch();
-    var rand = new Random();
-    stopwatch.Start();
-    return c.Continue(_ => { //working script
-        var i = rand.Next(1, 100);
-        if (i == 5) {
-            return __ => {
-                stopwatch.Stop();
-                Console.WriteLine(stopwatch.Elapsed);
-                return c.Complete();
-            };
-        } else {
-            return __ => {
-                Thread.Sleep(1); //some work
-                return c.Backwards(1);
-            };
-        }
-    });
-});
-```
-
-<br>**Condition Script**<br>
-Is a script that repeats itself till a specific condition is met and only then it'll continue to a deeper script.
-``` C#
-var chain = Chain.Build(c => {
-    var rand = new Random();
-    return c.Continue(_ => { 
-        //condition script
-        if (rand.Next(0, 100) != 50)
-            return null; //or c.Repeat will cause this script to be rescheduled again on next pulse.
-        return __ => {
-            //work
-            return c.Complete();
-        };
-    });
 });
 ```
