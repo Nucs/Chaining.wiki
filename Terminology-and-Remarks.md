@@ -111,7 +111,16 @@ var chain = Chain.Build(c => {
 <br>**Condition Script**<br>
 Is a script that repeats itself till a specific condition is met and only then it'll continue to a deeper script.
 ``` C#
-//todo add an example
-if (!condition)
-    return null;
+var chain = Chain.Build(c => {
+    var rand = new Random();
+    return c.Continue(_ => { 
+        //condition script
+        if (rand.Next(0, 100) != 50)
+            return null; //or c.Repeat will cause this script to be rescheduled again on next pulse.
+        return __ => {
+            //work
+            return c.Complete();
+        };
+    });
+});
 ```
