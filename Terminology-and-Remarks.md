@@ -47,7 +47,7 @@ var chain = Chain.Build(c => {
             //c.StackSize == 3
             //script 3 - action
             i++;
-            return c.Backwards(1); // goes back to script 1.
+            return c.Backwards(1); // goes back to script 2.
         };
     });
 });
