@@ -54,7 +54,7 @@ var chain = Chain.Build(c => {
 ```
 <br>**Pulse**<br>
 Pulse is a single iteration through the script that is set next for execution.<br>
-A method in `Chain` (`Chain.Pulse()`) that executes the current script.<br>
+* Pulsing is done via `Chain.Pulse()` method.
 * Any exception thrown during Pulsing will be thrown without handling, state will change to `ChainState.Faulty` and `Completed `and `Failed `will stay false.
 * If the chain is Completed, calling Pulse will do nothing.
 ``` C#
@@ -69,7 +69,7 @@ A method in `Chain` (`Chain.Pulse()`) that executes the current script.<br>
 ```
 
 <br>**In Script Method**<br>
-Are methods inside the `Chain` class that are meant to be used inside a script and in a way affects the state machine or the chain.
+Are methods inside the `Chain` class that are meant to be used inside a script and in a way, alters the state machine or the chain.
 e.g.<br>
 * `c.Fail()` - sets c.Failed and c.Completed to true.
 * `c.Complete()` - sets c.Completed to true.
